@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple shared pet-care planner for families and households.">
+  <title>PetCare Together</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">🐾</span> PetCare <span>Together</span></a>
+    <span class="local-note">Your household pet-care planner</span>
+  </header>
+
+  <main class="shell">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">A happier routine for every pet</p>
+        <h1>Care works better <span>together.</span></h1>
+        <p class="subhead">Keep your household's pet-care tasks organized in one simple place.</p>
+      </div>
+      <button class="primary" id="addTaskTop">＋ Add a task</button>
+    </section>
+
+    <section class="stats" aria-label="Today's summary">
+      <article class="stat-card"><span class="stat-icon">📋</span><div><p>Today's tasks</p><strong id="totalCount">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon">✓</span><div><p>Completed</p><strong id="doneCount">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon">⏳</span><div><p>Still to do</p><strong id="remainingCount">0</strong></div></article>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel tasks-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Stay on track</p><h2>Care schedule</h2></div>
+          <label class="filter-label">Show
+            <select id="taskFilter" aria-label="Filter tasks">
+              <option value="all">All tasks</option>
+              <option value="open">To do</option>
+              <option value="done">Completed</option>
+            </select>
+          </label>
+        </div>
+        <div id="taskList" class="task-list"></div>
+      </section>
+
+      <aside class="side-column">
+        <section class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">Your little crew</p><h2>Pets</h2></div><button class="quiet" id="addPet">＋ Add</button></div>
+          <form id="petForm" class="inline-form hidden">
+            <input id="petName" maxlength="30" placeholder="Pet's name" aria-label="Pet's name" required>
+            <select id="petType" aria-label="Pet type"><option>Dog</option><option>Cat</option><option>Bird</option><option>Other</option></select>
+            <button class="primary small" type="submit">Save</button>
+          </form>
+          <div id="petList" class="pet-list"></div>
+        </section>
+
+        <section class="tip-card">
+          <span>💡</span><div><h3>Little tip</h3><p>Agree on who handles each task. A quick check-in can help everyone stay on the same page.</p></div>
+        </section>
+      </aside>
+    </div>
+    <p class="footer-note">PetCare Together is a community-built demo. Your data stays in this browser on this device.</p>
+  </main>
+
+  <dialog id="taskDialog">
+    <form id="taskForm" method="dialog" class="dialog-form">
+      <div class="dialog-heading"><div><p class="eyebrow">Keep care organized</p><h2>Add a care task</h2></div><button type="button" class="close" id="closeDialog" aria-label="Close">×</button></div>
+      <label>Task name<input id="taskTitle" maxlength="60" placeholder="e.g. Evening walk" required></label>
+      <div class="form-row">
+        <label>Pet<select id="taskPet" required></select></label>
+        <label>Category<select id="taskCategory"><option>Feeding</option><option>Walk</option><option>Water</option><option>Grooming</option><option>Medication</option><option>Other</option></select></label>
+      </div>
+      <div class="form-row">
+        <label>Time<input id="taskTime" type="time" value="08:00" required></label>
+        <label>Assigned to<input id="taskAssignee" maxlength="30" placeholder="e.g. Alex"></label>
+      </div>
+      <label>Repeat<select id="taskRepeat"><option value="none">One-time task</option><option value="daily">Every day</option><option value="weekly">Every week</option></select></label>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelDialog">Cancel</button><button class="primary" type="submit">Add task</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
