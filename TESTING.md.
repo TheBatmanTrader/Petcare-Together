@@ -1,0 +1,34 @@
+# Petcare Together Testing Guide
+
+Thank you for helping test Petcare Together!
+
+The following checklist covers the main features of the current application.
+
+## Basic Functionality
+
+- [ ] The application opens correctly.
+- [ ] A new pet can be added.
+- [ ] A care task can be created.
+- [ ] Tasks display the correct information.
+- [ ] Tasks can be assigned to a person.
+- [ ] Tasks can be marked as completed.
+- [ ] Task filters work correctly.
+- [ ] Task counts update correctly.
+- [ ] Information remains saved after refreshing the browser.
+
+## Mobile Testing
+
+- [ ] The application is usable on a phone.
+- [ ] Text is readable.
+- [ ] Buttons and forms are easy to use.
+
+## Reporting Bugs
+
+If you discover a problem, please report:
+
+1. What you were trying to do.
+2. What happened.
+3. What you expected to happen.
+4. Which browser and device you were using.
+
+Thank you for helping improve Petcare Together!
